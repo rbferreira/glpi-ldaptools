@@ -143,8 +143,11 @@
                 $(`[id=ldap_test_${ldap_master.id}_${ldap_replicat.id}]`).replaceWith(data);
             },
             error: function(xhr) {
+                const message = xhr.status === 401
+                    ? "{{ __('Re-authentication expired. Reload the page to confirm your identity again.', 'ldaptools')|e('js') }}"
+                    : `AJAX error: ${xhr.status} ${xhr.statusText}`;
                 $(`[id=ldap_test_${ldap_master.id}_${ldap_replicat.id}]`).html(
-                    `<td colspan="10" class="center" style="color: #ef4444;"><i class="fas fa-exclamation-circle mr-1"></i> AJAX error: ${xhr.status} ${xhr.statusText}</td>`
+                    `<td colspan="10" class="center" style="color: #ef4444;"><i class="fas fa-exclamation-circle mr-1"></i> ${message}</td>`
                 );
             },
         });

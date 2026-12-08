@@ -31,7 +31,7 @@ use Glpi\Application\View\TemplateRenderer;
 
 class PluginLdaptoolsLog extends CommonDBTM
 {
-    public static $rightname = 'config';
+    // No $rightname redeclaration (see PluginLdaptoolsMenu): access is checked by canView()/canUpdate().
 
     // Table name
     public static function getTable($classname = null): string
@@ -228,6 +228,9 @@ class PluginLdaptoolsLog extends CommonDBTM
      */
     public static function showLogs(): void
     {
+        /** @var array $CFG_GLPI */
+        global $CFG_GLPI;
+
         $authldaps_id = intval($_GET['authldaps_id'] ?? 0);
         $logs = self::getRecentLogs(200, $authldaps_id);
 
@@ -238,7 +241,7 @@ class PluginLdaptoolsLog extends CommonDBTM
             'logs'            => $logs,
             'servers'         => $servers,
             'authldaps_id'    => $authldaps_id,
-            'plugin_dir'      => Plugin::getWebDir('ldaptools'),
+            'plugin_dir'      => $CFG_GLPI['root_doc'] . '/plugins/ldaptools',
         ]);
     }
 }

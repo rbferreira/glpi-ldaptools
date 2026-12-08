@@ -1,6 +1,6 @@
 {
     "name": "pluginsglpi/ldaptools",
-    "description": "LDAP diagnostic and testing tools for GLPI 11",
+    "description": "LDAP diagnostic and testing tools for GLPI 11 and 12",
     "type": "glpi-plugin",
     "license": "GPL-3.0-or-later",
     "require": {

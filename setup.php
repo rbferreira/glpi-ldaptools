@@ -30,12 +30,12 @@
  * -------------------------------------------------------------------------
  */
 
-define('PLUGIN_LDAPTOOLS_VERSION', '1.0.1');
+define('PLUGIN_LDAPTOOLS_VERSION', '1.1.0');
 
 // Minimal GLPI version, inclusive
 define('PLUGIN_LDAPTOOLS_MIN_GLPI', '11.0.0');
 // Maximum GLPI version, exclusive
-define('PLUGIN_LDAPTOOLS_MAX_GLPI', '11.0.99');
+define('PLUGIN_LDAPTOOLS_MAX_GLPI', '12.0.99');
 
 define('PLUGIN_LDAPTOOLS_ROOT', Plugin::getPhpDir('ldaptools'));
 
@@ -49,8 +49,6 @@ function plugin_init_ldaptools(): void
     global $PLUGIN_HOOKS;
 
     $plugin = new Plugin();
-
-    $PLUGIN_HOOKS['csrf_compliant']['ldaptools'] = true;
 
     if (
         Session::getLoginUserID()

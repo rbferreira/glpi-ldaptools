@@ -32,7 +32,7 @@ use Glpi\Application\View\TemplateRenderer;
 
 class PluginLdaptoolsTest extends CommonGLPI
 {
-    public static $rightname = 'config';
+    // No $rightname redeclaration (see PluginLdaptoolsMenu): access is checked by canView()/canUpdate().
 
     public static function getTypeName($nb = 0): string
     {
@@ -71,6 +71,9 @@ class PluginLdaptoolsTest extends CommonGLPI
 
     public static function showResult(): void
     {
+        /** @var array $CFG_GLPI */
+        global $CFG_GLPI;
+
         $ldaps_map = array_map(function (array $ldap_master): array {
             return [
                 'master'   => $ldap_master,
@@ -81,7 +84,7 @@ class PluginLdaptoolsTest extends CommonGLPI
         TemplateRenderer::getInstance()->display('@ldaptools/test.html.twig', [
             'ldap'         => self::class,
             'ldap_servers' => $ldaps_map,
-            'plugin_dir'   => Plugin::getWebDir('ldaptools'),
+            'plugin_dir'   => $CFG_GLPI['root_doc'] . '/plugins/ldaptools',
         ]);
     }
 }

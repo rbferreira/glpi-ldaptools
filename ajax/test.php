@@ -55,6 +55,12 @@ $AuthLDAP          = new AuthLDAP();
 $authreplicat_ldap = new AuthLdapReplicate();
 
 if (!$AuthLDAP->can($authldaps_id, READ)) {
+    // GLPI 12: the right is there but the re-authentication window (15 min) expired.
+    if (method_exists(AuthLDAP::class, 'isUserReauthenticationNeeded') && AuthLDAP::isUserReauthenticationNeeded()) {
+        http_response_code(401);
+        Toolbox::logInfo('[ldaptools] Re-authentication required to read AuthLDAP data.');
+        die;
+    }
     http_response_code(403);
     Toolbox::logInfo('[ldaptools] Missing rights to read AuthLDAP data.');
     die;
@@ -77,7 +83,8 @@ $password    = (new GLPIKey())->decrypt($AuthLDAP->getField('rootdn_passwd'));
 $base_dn     = $AuthLDAP->getField('basedn');
 $login_field = $AuthLDAP->getField('login_field');
 $use_tls     = $AuthLDAP->getField('use_tls');
-$filter      = Html::entity_decode_deep($AuthLDAP->getField('condition'));
+// Html::entity_decode_deep() was removed in GLPI 12; this is what it did for a string.
+$filter      = html_entity_decode((string) $AuthLDAP->getField('condition'), ENT_QUOTES, 'UTF-8');
 $search      = '(cn=*)';
 
 $use_bind = true;

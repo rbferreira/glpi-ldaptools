@@ -1,6 +1,6 @@
-# LDAP Tools for GLPI 11
+# LDAP Tools for GLPI 11 and 12
 
-Enhanced LDAP diagnostic and testing plugin for **GLPI 11.0.x**. Forked and modernized from [pluginsglpi/ldaptools](https://github.com/pluginsglpi/ldaptools) (GLPI 10 only).
+Enhanced LDAP diagnostic and testing plugin for **GLPI 11.0.x and 12.0.x**. Forked and modernized from [pluginsglpi/ldaptools](https://github.com/pluginsglpi/ldaptools) (GLPI 10 only).
 
 Runs a full diagnostic suite against all LDAP directories configured in GLPI, with detailed per-step timing, structured logging, and a historical log viewer.
 
@@ -27,7 +27,7 @@ Runs a full diagnostic suite against all LDAP directories configured in GLPI, wi
 
 ### Enhancements over the original plugin
 
-- **GLPI 11 compatible** (PHP 8.3+, updated APIs)
+- **GLPI 11 and 12 compatible** (PHP 8.3+, updated APIs)
 - **Configurable search limit** — dropdown to choose max entries (5 / 50 / 200 / 1000 / unlimited)
 - **Per-step timing** — each test shows elapsed time in milliseconds
 - **Server info extraction** — after bind, displays vendor name, version, supported SASL mechanisms, naming contexts
@@ -43,7 +43,7 @@ Runs a full diagnostic suite against all LDAP directories configured in GLPI, wi
 
 ## Requirements
 
-- **GLPI** 11.0.x
+- **GLPI** 11.0.x or 12.0.x
 - **PHP** 8.3+
 - **php-ldap** extension
 

@@ -11,9 +11,14 @@
  * -------------------------------------------------------------------------
  */
 
-include(dirname(__DIR__, 3) . '/inc/includes.php');
-
 Session::checkRight('config', UPDATE);
+
+// GLPI 12 requires the user to re-enter the password before LDAP directories can be read
+// (valid for 15 min). The AJAX tests cannot show that prompt, so ask for it here, before
+// the page that runs them. The method does not exist on GLPI 11.
+if (method_exists(AuthLDAP::class, 'checkReAuthenticationOrRedirect')) {
+    AuthLDAP::checkReAuthenticationOrRedirect();
+}
 
 Html::header(
     PluginLdaptoolsTest::getTypeName(Session::getPluralNumber()),

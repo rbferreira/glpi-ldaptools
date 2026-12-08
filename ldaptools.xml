@@ -6,9 +6,9 @@
    <logo/>
    <description>
       <short>
-         <en>Enhanced LDAP diagnostic and testing tools for GLPI 11</en>
-         <fr>Outils de diagnostic et test LDAP améliorés pour GLPI 11</fr>
-         <pt>Ferramentas de diagnóstico e teste LDAP aprimoradas para GLPI 11</pt>
+         <en>Enhanced LDAP diagnostic and testing tools for GLPI 11 and 12</en>
+         <fr>Outils de diagnostic et test LDAP améliorés pour GLPI 11 et 12</fr>
+         <pt>Ferramentas de diagnóstico e teste LDAP aprimoradas para GLPI 11 e 12</pt>
       </short>
       <long>
          <en>Provides comprehensive LDAP server diagnostics including DNS resolution, TCP connectivity, TLS/StartTLS validation, bind authentication, search operations, attribute discovery — all with detailed timing metrics and persistent test logging.</en>

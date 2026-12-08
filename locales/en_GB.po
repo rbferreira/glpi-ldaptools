@@ -254,3 +254,6 @@ msgstr "Tool"
 
 msgid "Description"
 msgstr "Description"
+
+msgid "Re-authentication expired. Reload the page to confirm your identity again."
+msgstr "Re-authentication expired. Reload the page to confirm your identity again."

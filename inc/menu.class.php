@@ -32,7 +32,8 @@ use Glpi\Application\View\TemplateRenderer;
 
 class PluginLdaptoolsMenu extends CommonGLPI
 {
-    public static $rightname = 'config';
+    // No $rightname redeclaration: GLPI 12 types it as `string` in CommonGLPI and GLPI 11
+    // does not, so no declaration works on both. Access is checked by canView()/canUpdate().
 
     public static function getTypeName($nb = 0): string
     {
@@ -63,7 +64,9 @@ class PluginLdaptoolsMenu extends CommonGLPI
     {
         $menu = [];
 
-        $base_dir = '/' . Plugin::getWebDir('ldaptools', false);
+        // Plugin::getWebDir() was removed in GLPI 12; `/plugins/<key>` is the
+        // canonical path on GLPI 11 and 12 (relative to root_doc for menu pages).
+        $base_dir = '/plugins/ldaptools';
 
         if (PluginLdaptoolsMenu::canUpdate()) {
             $menu['title'] = self::getMenuName();

@@ -11,8 +11,6 @@
  * -------------------------------------------------------------------------
  */
 
-include(dirname(__DIR__, 3) . '/inc/includes.php');
-
 Session::checkRight('config', UPDATE);
 
 Html::header(

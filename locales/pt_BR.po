@@ -254,3 +254,6 @@ msgstr "Ferramenta"
 
 msgid "Description"
 msgstr "Descrição"
+
+msgid "Re-authentication expired. Reload the page to confirm your identity again."
+msgstr "A reautenticação expirou. Recarregue a página para confirmar sua identidade de novo."
